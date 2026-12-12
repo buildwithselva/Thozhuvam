@@ -8,7 +8,7 @@ import { atRisk, shiftSummary } from '@/data/insights';
 import { useStore } from '@/data/store';
 import { useT } from '@/i18n';
 import { C, F, R } from '@/theme';
-import { Card, Icon, Pill, Row, Txt } from '@/ui/core';
+import { Btn, Card, Icon, Pill, Row, Txt } from '@/ui/core';
 import { enter } from '@/ui/motion';
 import { Person } from '@/ui/person';
 import { Screen } from '@/ui/screen';
@@ -22,7 +22,11 @@ export default function Farmers() {
   const list = s.farmers.filter((f) => !q || f.name.toLowerCase().includes(q.toLowerCase()) || f.nameTa.includes(q) || f.code.startsWith(q));
 
   return (
-    <Screen title={t('farmers')} subtitle={`${s.farmers.length}`} back={false}>
+    <Screen
+      title={t('farmers')}
+      subtitle={`${s.farmers.length}`}
+      back={false}
+      right={<Btn label={t('addFarmer')} icon="account-plus" kind="gold" onPress={() => router.push('/centre/add-farmer')} style={{ minHeight: 46, paddingHorizontal: 14 }} />}>
       <Row gap={10} style={styles.search}>
         <Icon name="magnify" size={22} color={C.soft} />
         <TextInput value={q} onChangeText={setQ} placeholder={t('searchFarmers')} placeholderTextColor={C.soft} style={styles.input} />
@@ -49,6 +53,11 @@ export default function Farmers() {
           </Animated.View>
         );
       })}
+      {list.length === 0 && (
+        <Txt v="body" color={C.soft} style={{ textAlign: 'center', marginTop: 24 }}>
+          {t('noFarmersFound')}
+        </Txt>
+      )}
       <View style={{ height: 90 }} />
     </Screen>
   );

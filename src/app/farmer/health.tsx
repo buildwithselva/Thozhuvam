@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
@@ -20,7 +21,7 @@ export default function Health() {
   const cows = s.cows.filter((c) => c.farmerId === s.session.farmerId);
   const [tab, setTab] = useState<'up' | 'past'>('up');
   const [open, setOpen] = useState(false);
-  const [cowId, setCowId] = useState(cows[0].id);
+  const [cowId, setCowId] = useState(cows[0]?.id ?? '');
   const [kind, setKind] = useState<HealthType>('insemination');
   const [inDays, setInDays] = useState(0);
   const { toast, show } = useToast();
@@ -29,6 +30,11 @@ export default function Health() {
   const list = (tab === 'up' ? all.filter((h) => !h.done).sort((a, b) => (a.date < b.date ? -1 : 1)) : all.filter((h) => h.done).sort((a, b) => (a.date < b.date ? 1 : -1)));
 
   const save = () => {
+    if (!cows.some((c) => c.id === cowId)) {
+      setOpen(false);
+      router.push('/farmer/add-cow');
+      return;
+    }
     const date = addDays(T, inDays);
     let note = '';
     if (kind === 'insemination') note = lang === 'ta' ? 'சினை ஊசி' : 'Artificial insemination';

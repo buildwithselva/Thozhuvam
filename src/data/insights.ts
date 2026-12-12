@@ -115,7 +115,7 @@ export function atRisk(s: State) {
 export function currentCycle(s: State, farmerId: string) {
   const T = today();
   const ps = s.payments.filter((p) => p.farmerId === farmerId);
-  const cur = ps.find((p) => p.from <= T && p.to >= T) ?? ps[ps.length - 1];
+  const cur = ps.find((p) => p.from <= T && p.to >= T) ?? ps[ps.length - 1] ?? { id: `p-${farmerId}-none`, farmerId, from: T, to: addDays(T, 9), gross: 0, feed: 0, paidOn: null, method: null };
   const cs = inRange(farmerCollections(s, farmerId), cur.from, cur.to);
   const gross = sum(cs.map((c) => c.amount));
   const feed = sum(s.feedSales.filter((x) => x.farmerId === farmerId && x.date >= cur.from && x.date <= cur.to).map((x) => x.amount));

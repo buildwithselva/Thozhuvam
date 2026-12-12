@@ -6,8 +6,8 @@ import { daysBetween, today } from '@/data/dates';
 import { cowEconomics, lactationDays } from '@/data/insights';
 import { useStore } from '@/data/store';
 import { useT } from '@/i18n';
-import { C, rupees } from '@/theme';
-import { Btn, Card, Icon, IconBubble, Pill, Row, Txt } from '@/ui/core';
+import { C, R, rupees } from '@/theme';
+import { Btn, Card, Icon, IconBubble, Pill, PressScale, Row, Txt } from '@/ui/core';
 import { CowAvatar } from '@/ui/cow';
 import { CountUp, enter } from '@/ui/motion';
 import { Screen } from '@/ui/screen';
@@ -81,7 +81,26 @@ export default function Cows() {
         );
       })}
 
+      {cows.length === 0 && (
+        <Card style={{ alignItems: 'center', gap: 6, paddingVertical: 26 }}>
+          <CowAvatar coat={0} size={72} />
+          <Txt v="title">{t('noCowsYet')}</Txt>
+          <Txt v="small" color={C.soft} style={{ textAlign: 'center' }}>
+            {t('noCowsSub')}
+          </Txt>
+        </Card>
+      )}
+
       <Animated.View entering={enter(cows.length + 1)}>
+        <PressScale onPress={() => router.push('/farmer/add-cow')} style={styles.addCow} accessibilityLabel={t('addCow')}>
+          <IconBubble name="plus" bg={C.green} color={C.white} />
+          <Txt v="title" color={C.green}>
+            {t('addCow')}
+          </Txt>
+        </PressScale>
+      </Animated.View>
+
+      <Animated.View entering={enter(cows.length + 2)}>
         <Card tone="mint" onPress={() => router.push('/farmer/health')}>
           <Row gap={12}>
             <IconBubble name="calendar-heart" bg={C.surface} />
@@ -125,5 +144,6 @@ function BarRow({ value, color, label }: { value: number; color: string; label: 
 }
 
 const styles = StyleSheet.create({
+  addCow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 16, borderRadius: R.lg, borderWidth: 2, borderStyle: 'dashed', borderColor: C.greenMid, backgroundColor: C.mintSoft },
   track: { flex: 1, height: 12, borderRadius: 6, backgroundColor: C.sunk, overflow: 'hidden' },
 });

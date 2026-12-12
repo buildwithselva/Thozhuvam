@@ -215,10 +215,15 @@ export default function FarmerHome() {
                       </>
                     ) : (
                       <>
-                        <Pill label={t('pregnant')} tone="gold" icon="baby-bottle-outline" />
-                        <Txt v="small" color={C.soft} style={{ marginTop: 4 }}>
-                          {t('calvingIn', { n: Math.max(0, daysBetween(T, s.health.find((h) => h.cowId === c.id && h.type === 'calving')?.date ?? T)) })}
-                        </Txt>
+                        <Pill label={t(c.status === 'dry' ? 'dry' : 'pregnant')} tone="gold" icon={c.status === 'dry' ? 'sleep' : 'baby-bottle-outline'} />
+                        {(() => {
+                          const calving = s.health.find((h) => h.cowId === c.id && h.type === 'calving' && !h.done);
+                          return calving ? (
+                            <Txt v="small" color={C.soft} style={{ marginTop: 4 }}>
+                              {t('calvingIn', { n: Math.max(0, daysBetween(T, calving.date)) })}
+                            </Txt>
+                          ) : null;
+                        })()}
                       </>
                     )}
                   </PressScale>

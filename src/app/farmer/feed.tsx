@@ -26,7 +26,7 @@ export default function LogFeed() {
   const { s, dispatch } = useStore();
   const { t, lang } = useT();
   const cows = s.cows.filter((c) => c.farmerId === s.session.farmerId);
-  const [cowId, setCowId] = useState<string | null>(cowParam ?? cows[0].id);
+  const [cowId, setCowId] = useState<string | null>(cowParam ?? cows[0]?.id ?? null);
   const [item, setItem] = useState<FeedItem>('green');
   const [cost, setCost] = useState('40');
   const [done, setDone] = useState(0);
